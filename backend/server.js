@@ -9,16 +9,19 @@ const app = express();
    Allow localhost in dev, your Vercel frontend URL in prod.
    Set FRONTEND_URL in your Vercel backend env vars.
 ───────────────────────────────────────────────── */
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:3000',
-  process.env.FRONTEND_URL,        // e.g. https://your-crm.vercel.app
-].filter(Boolean);
-
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || allowedOrigins.includes(origin)) cb(null, true);
-    else cb(new Error('Not allowed by CORS'));
+    // Allow: no origin (curl/Postman), localhost, any *.vercel.app
+    if (
+      !origin ||
+      origin.includes('localhost') ||
+      origin.endsWith('.vercel.app') ||
+      origin === process.env.FRONTEND_URL
+    ) {
+      cb(null, true);
+    } else {
+      cb(new Error('Not allowed by CORS'));
+    }
   },
   credentials: true,
 }));
