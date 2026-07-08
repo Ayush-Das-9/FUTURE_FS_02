@@ -1,0 +1,735 @@
+/* =====================================================
+   Lead CRM — Redesigned Styles
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #ffffff;
+  --dark-blue:   #0D1B3E;
+  --dark-blue2:  #122352;
+  --card-grey:   #f0f2f7;
+  --card-grey2:  #e8ecf4;
+  --orange:      #FF6B00;
+  --orange-light:#FF8C2A;
+  --orange-glow: rgba(255,107,0,0.25);
+  --text:        #0D1B3E;
+  --text-muted:  #6b7280;
+  --border:      #dde3ef;
+  --white:       #ffffff;
+  --radius:      14px;
+  --shadow:      0 8px 32px rgba(13,27,62,0.10);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =====================================================
+   POP-IN ANIMATIONS
+   ===================================================== */
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.75) translateY(24px); }
+  65%  { transform: scale(1.04) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 var(--orange-glow); }
+  70%  { box-shadow: 0 0 0 16px rgba(255,107,0,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,107,0,0); }
+}
+
+@keyframes navTextDance {
+  0%,100% { letter-spacing: 1px; }
+  50%     { letter-spacing: 3px; }
+}
+
+@keyframes barSlide {
+  from { width: 0; opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =====================================================
+   NAVBAR / HERO BAR
+   ===================================================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 68px;
+  background: var(--dark-blue);
+  position: relative;
+  overflow: hidden;
+  animation: slideDown 0.5s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* Animated shimmer line across top of navbar */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--orange) 30%,
+    var(--orange-light) 50%,
+    var(--orange) 70%,
+    transparent 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+/* Animated accent dot on left */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--orange), var(--orange-light));
+}
+
+.navbar h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  animation: navTextDance 4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.navbar h1 .nav-accent {
+  color: var(--orange);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-right span {
+  font-size: .85rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 500;
+}
+
+/* Animated numbered nav items (like the reference image) */
+.nav-items {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: .75rem;
+  color: rgba(255,255,255,0.8);
+  animation: fadeInLeft 0.5s ease both;
+  transition: background .2s, border-color .2s;
+}
+
+.nav-pill:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.nav-pill .n-num {
+  font-family: 'Cinzel', serif;
+  font-size: .65rem;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.nav-pill:hover .n-num { color: #fff; }
+
+.nav-pill:nth-child(1) { animation-delay: .1s; }
+.nav-pill:nth-child(2) { animation-delay: .2s; }
+.nav-pill:nth-child(3) { animation-delay: .3s; }
+
+/* =====================================================
+   POLYGON LOGOUT BUTTON
+   ===================================================== */
+.logout-btn {
+  background: #0a0a0a;
+  color: #fff;
+  border: none;
+  padding: .45rem 1.2rem;
+  font-size: .78rem;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+  transition: all .25s;
+  text-transform: uppercase;
+}
+
+.logout-btn:hover {
+  background: var(--orange);
+  transform: scale(1.06);
+}
+
+/* =====================================================
+   MAIN LAYOUT + ARTISTIC BACKGROUND
+   ===================================================== */
+.app-wrap { display: flex; flex-direction: column; min-height: 100vh; }
+
+body {
+  /* Subtle dot-grid pattern */
+  background-color: #f8f9ff;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,107,0,0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(13,27,62,0.06) 0%, transparent 45%),
+    radial-gradient(circle at 60% 10%, rgba(255,140,42,0.04) 0%, transparent 35%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='%230d1b3e' fill-opacity='0.045'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+.main {
+  padding: 2.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+/* Decorative floating shapes behind content */
+.main::before {
+  content: '';
+  position: fixed;
+  top: 120px; left: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,0,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: pulse-ring 6s ease-in-out infinite;
+}
+
+.main::after {
+  content: '';
+  position: fixed;
+  bottom: 60px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,27,62,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Floating artistic ring top-right */
+.art-ring {
+  position: fixed;
+  top: 80px; right: 60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,107,0,0.18);
+  pointer-events: none;
+  z-index: 0;
+  animation: spin-slow 20s linear infinite;
+}
+
+.art-ring::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(13,27,62,0.1);
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Small decorative cross marks */
+.art-cross {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+  font-size: 1.4rem;
+  color: var(--orange);
+  font-weight: 900;
+  animation: popIn 1s ease both;
+}
+
+/* =====================================================
+   STATS — ORANGE CIRCLES
+   ===================================================== */
+.stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat-card {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px var(--orange-glow);
+  animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both, pulse-ring 3s ease-in-out infinite;
+  cursor: default;
+  transition: transform .2s;
+  position: relative;
+}
+
+.stat-card:hover {
+  transform: scale(1.1) translateY(-4px);
+}
+
+.stat-card:nth-child(1) { animation-delay: .05s; }
+.stat-card:nth-child(2) { animation-delay: .15s; }
+.stat-card:nth-child(3) { animation-delay: .25s; }
+.stat-card:nth-child(4) { animation-delay: .35s; }
+
+/* Inner white circle ring */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.4);
+}
+
+.stat-card .num {
+  font-family: 'Cinzel', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #fff !important;
+  line-height: 1;
+}
+
+.stat-card .lbl {
+  font-size: .72rem;
+  color: rgba(255,255,255,0.88);
+  margin-top: .35rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* =====================================================
+   CARDS — LIGHT GREY
+   ===================================================== */
+.card {
+  background: var(--card-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  animation: slideUp 0.5s cubic-bezier(.34,1.56,.64,1) both;
+  box-shadow: 0 4px 20px rgba(13,27,62,0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.card:nth-of-type(1) { animation-delay: .4s; }
+.card:nth-of-type(2) { animation-delay: .55s; }
+
+/* Subtle left orange accent bar */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 18px; bottom: 18px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--orange), var(--orange-light));
+  border-radius: 0 3px 3px 0;
+}
+
+.card h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: var(--dark-blue);
+  letter-spacing: .5px;
+}
+
+/* =====================================================
+   FORM ELEMENTS (inside grey card)
+   ===================================================== */
+.form-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  flex: 1;
+  min-width: 160px;
+}
+
+.form-group label {
+  font-size: .75rem;
+  color: #4b5b7a;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+input, select {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  color: var(--dark-blue);
+  padding: .6rem .85rem;
+  border-radius: 8px;
+  font-size: .875rem;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-glow);
+}
+
+input::placeholder { color: #a0aec0; }
+
+select option { background: #fff; color: var(--dark-blue); }
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn {
+  padding: .65rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  letter-spacing: .3px;
+}
+
+.btn-primary:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--orange-glow);
+}
+
+.btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* =====================================================
+   FILTER BAR
+   ===================================================== */
+.filter-bar {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInLeft .5s ease both;
+  animation-delay: .5s;
+  position: relative;
+  z-index: 1;
+}
+
+.filter-bar input  { max-width: 280px; background: #fff; border: 1.5px solid var(--border); color: var(--dark-blue); }
+.filter-bar select { max-width: 170px; background: #fff; border: 1.5px solid var(--border); color: var(--dark-blue); }
+.filter-bar input::placeholder { color: #a0aec0; }
+
+/* =====================================================
+   TABLE
+   ===================================================== */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+thead th {
+  text-align: left;
+  padding: .75rem 1rem;
+  background: var(--card-grey2);
+  color: #4b5b7a;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+  animation: fadeInLeft 0.4s ease both;
+}
+
+tbody tr:hover { background: #e8ecf4; }
+tbody td { padding: .8rem 1rem; vertical-align: middle; color: var(--dark-blue); }
+
+/* =====================================================
+   BADGES
+   ===================================================== */
+.badge {
+  display: inline-block;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.badge-New       { background: rgba(59,130,246,.2);  color: #60a5fa; }
+.badge-Contacted { background: rgba(255,107,0,.2);   color: var(--orange-light); }
+.badge-Converted { background: rgba(16,185,129,.2);  color: #34d399; }
+
+/* =====================================================
+   STATUS SELECT IN TABLE
+   ===================================================== */
+.status-select {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: var(--dark-blue);
+  padding: .3rem .5rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+   ===================================================== */
+.action-btns { display: flex; gap: .5rem; }
+
+.icon-btn {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: #6b7280;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+
+.icon-btn:hover        { border-color: var(--orange); color: var(--orange); background: #fff7f0; }
+.icon-btn.danger:hover { border-color: #ef4444; color: #ef4444; background: #fff5f5; }
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #94a3b8;
+}
+
+.empty p { margin-top: .5rem; font-size: .875rem; }
+
+/* =====================================================
+   MODAL (NOTES)
+   ===================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+  animation: popIn 0.25s ease both;
+}
+
+.modal {
+  background: var(--card-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(13,27,62,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+  font-family: 'Cinzel', serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--dark-blue);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.close-btn:hover { color: var(--dark-blue); }
+
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.note-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .7rem .9rem;
+  animation: popIn 0.3s ease both;
+}
+
+.note-item p { font-size: .875rem; color: var(--dark-blue); line-height: 1.5; }
+.note-item span { font-size: .72rem; color: #94a3b8; margin-top: .3rem; display: block; }
+
+.note-input-row { display: flex; gap: .5rem; }
+.note-input-row input { flex: 1; }
+
+/* =====================================================
+   LOGIN PAGE
+   ===================================================== */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circles in background */
+.login-wrap::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+  top: -150px; right: -150px;
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+.login-wrap::after {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,27,62,0.08) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+}
+
+.login-box {
+  background: var(--dark-blue);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 2.75rem 2.25rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 64px rgba(13,27,62,0.25);
+  animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both;
+  position: relative;
+}
+
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  border-radius: 999px;
+}
+
+.login-box h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: .4rem;
+  letter-spacing: 1px;
+}
+
+.login-box h2 span { color: var(--orange); }
+
+.login-box p { color: rgba(255,255,255,0.45); font-size: .85rem; margin-bottom: 1.75rem; }
+
+.login-box .form-group { margin-bottom: 1.1rem; }
+.login-box .btn { width: 100%; margin-top: .75rem; padding: .85rem; font-family: 'Cinzel', serif; letter-spacing: .5px; font-size: .9rem; }
+
+.error-msg { color: #f87171; font-size: .82rem; margin-top: .75rem; text-align: center; }
+
+/* =====================================================
+   LOADING
+   ===================================================== */
+.loading {
+  color: rgba(13,27,62,0.4);
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Cinzel', serif;
+}
